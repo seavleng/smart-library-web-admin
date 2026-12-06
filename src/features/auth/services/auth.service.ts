@@ -1,7 +1,7 @@
-import type { LoginCredentials, AuthUser } from "../types";
+import type { AuthUser } from "../types";
 
 export const authService = {
-  async login(credentials: LoginCredentials): Promise<AuthUser> {
+  async login(): Promise<AuthUser> {
     // TODO: Connect to login API when backend is ready
     throw new Error("Login API is not connected yet.");
   },

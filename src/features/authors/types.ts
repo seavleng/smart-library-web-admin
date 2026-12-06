@@ -5,6 +5,6 @@ export interface AuthorFormValues {
   profileImage: string;
 }
 
-export interface AuthorFilters {
+export interface AuthorFilterValues {
   search: string;
 }
