@@ -1,0 +1,115 @@
+
+@import "tailwindcss";
+
+/* ==========================================
+   SMART LIBRARY
+   Soft Natural · Vintage Storybook · Botanical
+========================================== */
+
+:root {
+  /* Brand Colors */
+  --sage: #9FAE77;
+  --sage-light: #E9EDDF;
+  --sage-dark: #7D8D5B;
+
+  --earth-brown: #5B4632;
+  --earth-brown-light: #806B55;
+
+  --olive-beige: #D6D2B0;
+  --cream: #F8F7F1;
+  --warm-white: #FFFDF8;
+
+  /* Background & Surface */
+  --background: #FFFFFF;
+  --foreground: #3D382F;
+  --surface: #FFFFFF;
+  --surface-muted: #F1F0E8;
+
+  /* Text */
+  --text-primary: #3D382F;
+  --text-secondary: #817B6F;
+  --text-muted: #A6A092;
+
+  /* Borders */
+  --border: #E8E5D9;
+
+  /* Status Colors */
+  --success: #6F8D62;
+  --warning: #D5A34F;
+  --danger: #C66B60;
+  --info: #7895A6;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+/* Tailwind CSS v4 Theme */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-sage-dark: var(--sage-dark);
+
+  --color-earth-brown: var(--earth-brown);
+  --color-earth-brown-light: var(--earth-brown-light);
+
+  --color-olive-beige: var(--olive-beige);
+  --color-cream: var(--cream);
+  --color-warm-white: var(--warm-white);
+
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border: var(--border);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --font-sans: var(--font-inter), var(--font-kantumruy), sans-serif;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), var(--font-kantumruy), sans-serif;
+}
+
+/* Form Elements */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
