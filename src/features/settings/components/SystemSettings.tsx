@@ -4,8 +4,6 @@ import { useState } from "react";
 import { Save } from "lucide-react";
 
 export default function SystemSettings() {
-  const [siteName, setSiteName] = useState("Smart Library");
-  const [language, setLanguage] = useState<"en" | "km">("en");
   const [pageSize, setPageSize] = useState("10");
 
   return (
@@ -15,51 +13,26 @@ export default function SystemSettings() {
           System Settings
         </h2>
         <p className="mt-1 text-sm text-[#817B6F]">
-          Configure general library and application preferences.
+          Configure general application preferences.
         </p>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="sm:col-span-2">
-          <label className="mb-2 block text-sm font-medium text-[#3D382F]">
-            Library Name
-          </label>
-          <input
-            value={siteName}
-            onChange={(event) => setSiteName(event.target.value)}
-            className="h-11 w-full rounded-lg border border-[#E8E5D9] px-3 text-sm outline-none focus:border-[#9FAE77]"
-            placeholder="Enter library name"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium text-[#3D382F]">
-            Default Language
-          </label>
-          <select
-            value={language}
-            onChange={(event) => setLanguage(event.target.value as "en" | "km")}
-            className="h-11 w-full rounded-lg border border-[#E8E5D9] bg-white px-3 text-sm outline-none focus:border-[#9FAE77]"
-          >
-            <option value="en">English</option>
-            <option value="km">Khmer</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium text-[#3D382F]">
-            Default Page Size
-          </label>
-          <select
-            value={pageSize}
-            onChange={(event) => setPageSize(event.target.value)}
-            className="h-11 w-full rounded-lg border border-[#E8E5D9] bg-white px-3 text-sm outline-none focus:border-[#9FAE77]"
-          >
-            <option value="10">10 items</option>
-            <option value="20">20 items</option>
-            <option value="50">50 items</option>
-          </select>
-        </div>
+      <div className="max-w-md">
+        <label className="mb-2 block text-sm font-medium text-[#3D382F]">
+          Default Page Size
+        </label>
+        <select
+          value={pageSize}
+          onChange={(event) => setPageSize(event.target.value)}
+          className="h-11 w-full rounded-lg border border-[#E8E5D9] bg-white px-3 text-sm outline-none focus:border-[#9FAE77]"
+        >
+          <option value="10">10 items</option>
+          <option value="20">20 items</option>
+          <option value="50">50 items</option>
+        </select>
+        <p className="mt-2 text-xs text-[#817B6F]">
+          Choose how many items to display per page.
+        </p>
       </div>
 
       <button
