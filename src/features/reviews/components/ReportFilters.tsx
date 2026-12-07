@@ -33,7 +33,10 @@ export function ReportFilters({
   filters,
   onFilterChange,
 }: ReportFiltersProps) {
-  const updateFilter = (key: keyof ReportFilterValues, value: string) => {
+  const updateFilter = (
+    key: keyof ReportFilterValues,
+    value: string,
+  ) => {
     onFilterChange({
       ...filters,
       [key]: value,
@@ -55,40 +58,46 @@ export function ReportFilters({
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-[#E8E5D9] bg-white p-4 lg:flex-row lg:items-center">
-      <div className="relative flex-1">
-        <Search
-          size={18}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A6A092]"
-        />
-
+      <div className="flex-1">
         <Input
-          placeholder="Search report ID or reason..."
+          placeholder="Search by report ID, reporter or reason..."
           value={filters.search}
-          onChange={(event) => updateFilter("search", event.target.value)}
-          className="pl-10"
+          onChange={(event) =>
+            updateFilter("search", event.target.value)
+          }
+          leftIcon={<Search size={18} />}
         />
       </div>
 
-      <div className="w-full lg:w-44">
+      <div className="w-full lg:w-40">
         <Select
           value={filters.status}
+          onChange={(event) =>
+            updateFilter("status", event.target.value)
+          }
           options={statusOptions}
-          onChange={(event) => updateFilter("status", event.target.value)}
         />
       </div>
 
-      <div className="w-full lg:w-56">
+      <div className="w-full lg:w-52">
         <Select
           value={filters.reason}
+          onChange={(event) =>
+            updateFilter("reason", event.target.value)
+          }
           options={reasonOptions}
-          onChange={(event) => updateFilter("reason", event.target.value)}
         />
       </div>
 
       {hasFilters && (
-        <Button variant="ghost" onClick={clearFilters}>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={clearFilters}
+          className="shrink-0"
+        >
           <X size={16} />
-          Clear
+          Clear Filters
         </Button>
       )}
     </div>

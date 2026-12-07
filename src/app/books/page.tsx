@@ -1,5 +1,4 @@
-
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import {
@@ -7,7 +6,8 @@ import {
   BookCheck,
   FileEdit,
   BookMarked,
-  Plus,
+  Trash2,
+  AlertTriangle,
 } from "lucide-react";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
@@ -18,18 +18,17 @@ import Button from "@/components/ui/Button";
 import {
   BookTable,
   BookFilters,
-  BookForm,
   BookDetails,
 } from "@/features/books";
 
 import type { Book } from "@/types/book";
-import type { BookFormValues, BookFilterValues } from "@/features/books/types";
+import type { BookFilterValues } from "@/features/books/types";
 
 import { mockBooks } from "@/mocks/data/books";
 import { mockAuthors } from "@/mocks/data/authors";
 import { mockCategories } from "@/mocks/data/categories";
 
-type ModalMode = "create" | "edit" | "view" | "delete" | null;
+type ModalMode = "view" | "delete" | null;
 
 const initialFilters: BookFilterValues = {
   search: "",
@@ -80,13 +79,17 @@ export default function BooksPage() {
     },
     {
       label: "Published",
-      value: books.filter((book) => book.publicationStatus === "PUBLISHED").length,
+      value: books.filter(
+        (book) => book.publicationStatus === "PUBLISHED",
+      ).length,
       icon: <BookCheck size={21} />,
       color: "bg-[#E5EEE2] text-[#6F8D62]",
     },
     {
       label: "Drafts",
-      value: books.filter((book) => book.publicationStatus === "DRAFT").length,
+      value: books.filter(
+        (book) => book.publicationStatus === "DRAFT",
+      ).length,
       icon: <FileEdit size={21} />,
       color: "bg-[#F9F0DE] text-[#D5A34F]",
     },
@@ -103,16 +106,6 @@ export default function BooksPage() {
     setSelectedBook(null);
   };
 
-  const openCreateModal = () => {
-    setSelectedBook(null);
-    setModalMode("create");
-  };
-
-  const openEditModal = (book: Book) => {
-    setSelectedBook(book);
-    setModalMode("edit");
-  };
-
   const openViewModal = (book: Book) => {
     setSelectedBook(book);
     setModalMode("view");
@@ -121,43 +114,6 @@ export default function BooksPage() {
   const openDeleteModal = (book: Book) => {
     setSelectedBook(book);
     setModalMode("delete");
-  };
-
-  const handleSubmit = (values: BookFormValues) => {
-    const now = new Date().toISOString();
-
-    if (modalMode === "edit" && selectedBook) {
-      setBooks((previous) =>
-        previous.map((book) =>
-          book.id === selectedBook.id
-            ? {
-                ...book,
-                ...values,
-                publicationYear:
-                  values.publicationYear === "" ? undefined : values.publicationYear,
-                pages: values.pages === "" ? undefined : values.pages,
-                updatedAt: now,
-              }
-            : book,
-        ),
-      );
-    } else {
-      const newBook: Book = {
-        id: `BOOK-${Date.now()}`,
-        ...values,
-        publicationYear:
-          values.publicationYear === "" ? undefined : values.publicationYear,
-        pages: values.pages === "" ? undefined : values.pages,
-        status: "available",
-        publishedAt: values.publicationStatus === "PUBLISHED" ? now : "",
-        createdAt: now,
-        updatedAt: now,
-      };
-
-      setBooks((previous) => [newBook, ...previous]);
-    }
-
-    closeModal();
   };
 
   const handleDelete = () => {
@@ -175,17 +131,10 @@ export default function BooksPage() {
       <div className="w-full space-y-6">
         <PageHeader
           title="Books Management"
-          description="Manage your library collection, book information, and publication status."
-          action={
-            <Button
-              leftIcon={<Plus size={18} />}
-              onClick={openCreateModal}
-            >
-              Add Book
-            </Button>
-          }
+          description="View the library collection and remove books when necessary."
         />
 
+        {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {statistics.map((stat) => (
             <div
@@ -210,6 +159,7 @@ export default function BooksPage() {
           ))}
         </div>
 
+        {/* Filters */}
         <BookFilters
           filters={filters}
           authors={mockAuthors}
@@ -217,6 +167,7 @@ export default function BooksPage() {
           onFilterChange={setFilters}
         />
 
+        {/* Books Table */}
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-base font-semibold text-[#5B4632]">
@@ -233,27 +184,10 @@ export default function BooksPage() {
           authors={mockAuthors}
           categories={mockCategories}
           onView={openViewModal}
-          onEdit={openEditModal}
           onDelete={openDeleteModal}
         />
 
-        <Modal
-          isOpen={modalMode === "create" || modalMode === "edit"}
-          onClose={closeModal}
-          title={modalMode === "edit" ? "Edit Book" : "Add New Book"}
-          description="Provide the book information below."
-          size="xl"
-        >
-          <BookForm
-            key={`${modalMode}-${selectedBook?.id ?? "new"}`}
-            authors={mockAuthors}
-            categories={mockCategories}
-            initialData={selectedBook ?? undefined}
-            onSubmit={handleSubmit}
-            onCancel={closeModal}
-          />
-        </Modal>
-
+        {/* Book Details Modal */}
         <Modal
           isOpen={modalMode === "view" && selectedBook !== null}
           onClose={closeModal}
@@ -271,34 +205,51 @@ export default function BooksPage() {
                 (category) => category.id === selectedBook.categoryId,
               )}
               onClose={closeModal}
-              onEdit={openEditModal}
             />
           )}
         </Modal>
 
+        {/* Delete Confirmation Modal */}
         <Modal
           isOpen={modalMode === "delete" && selectedBook !== null}
           onClose={closeModal}
           title="Delete Book"
-          description="Are you sure you want to delete this book?"
+          description="Please confirm before continuing."
           size="sm"
         >
           {selectedBook && (
             <div className="space-y-5">
-              <p className="text-sm text-[#817B6F]">
-                You are about to delete{" "}
-                <span className="font-semibold text-[#5B4632]">
-                  {selectedBook.title}
-                </span>
-                . This action cannot be undone.
-              </p>
+              <div className="flex items-start gap-3 rounded-xl bg-[#F8E8E5] p-4">
+                <AlertTriangle
+                  size={22}
+                  className="mt-0.5 shrink-0 text-[#C66B60]"
+                />
 
-              <div className="flex justify-end gap-3">
+                <div>
+                  <p className="font-semibold text-[#5B4632]">
+                    Are you sure you want to delete this book?
+                  </p>
+                  <p className="mt-1 text-sm text-[#817B6F]">
+                    <span className="font-semibold text-[#5B4632]">
+                      {selectedBook.title}
+                    </span>{" "}
+                    will be removed from the current demo Books list. The
+                    database record and PDF file are not deleted because
+                    backend integration is not connected yet.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
                 <Button variant="outline" onClick={closeModal}>
                   Cancel
                 </Button>
 
-                <Button variant="danger" onClick={handleDelete}>
+                <Button
+                  variant="danger"
+                  leftIcon={<Trash2 size={16} />}
+                  onClick={handleDelete}
+                >
                   Delete Book
                 </Button>
               </div>

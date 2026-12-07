@@ -1,5 +1,4 @@
-
-"use client";
+﻿"use client";
 
 import {
   BookOpen,
@@ -11,6 +10,7 @@ import {
   Layers,
 } from "lucide-react";
 import Image from "next/image";
+
 import type { Book } from "@/types/book";
 import type { Author } from "@/types/author";
 import type { Category } from "@/types/category";
@@ -23,7 +23,6 @@ interface BookDetailsProps {
   author?: Author;
   category?: Category;
   onClose: () => void;
-  onEdit: (book: Book) => void;
 }
 
 const publicationStatusStyles = {
@@ -68,7 +67,6 @@ export function BookDetails({
   author,
   category,
   onClose,
-  onEdit,
 }: BookDetailsProps) {
   return (
     <div className="space-y-6">
@@ -168,23 +166,21 @@ export function BookDetails({
           Book Files
         </h4>
 
-        <div className="flex flex-col gap-2 sm:flex-row">
-          {book.pdfFile ? (
-            <a
-              href={book.pdfFile}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#7D8D5B] hover:underline"
-            >
-              <FileText size={16} />
-              Open PDF File
-            </a>
-          ) : (
-            <p className="text-sm text-[#A6A092]">
-              No PDF file provided.
-            </p>
-          )}
-        </div>
+        {book.pdfFile ? (
+          <a
+            href={book.pdfFile}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#7D8D5B] hover:underline"
+          >
+            <FileText size={16} />
+            Open PDF File
+          </a>
+        ) : (
+          <p className="text-sm text-[#A6A092]">
+            No PDF file provided.
+          </p>
+        )}
       </section>
 
       <div className="border-t border-[#E8E5D9]" />
@@ -203,13 +199,9 @@ export function BookDetails({
         />
       </section>
 
-      <div className="flex flex-col-reverse justify-end gap-3 border-t border-[#E8E5D9] pt-5 sm:flex-row">
+      <div className="flex justify-end border-t border-[#E8E5D9] pt-5">
         <Button variant="outline" onClick={onClose}>
           Close
-        </Button>
-
-        <Button onClick={() => onEdit(book)}>
-          Edit Book
         </Button>
       </div>
     </div>

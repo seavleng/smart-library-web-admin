@@ -168,6 +168,7 @@ export default function CategoriesPage() {
           }
         />
 
+        {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title="Total Categories"
@@ -198,6 +199,7 @@ export default function CategoriesPage() {
           />
         </div>
 
+        {/* Search */}
         <div className="rounded-xl border border-[#E8E5D9] bg-white p-4">
           <div className="max-w-md">
             <Input
@@ -209,6 +211,7 @@ export default function CategoriesPage() {
           </div>
         </div>
 
+        {/* Category Table */}
         <div>
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
@@ -237,10 +240,13 @@ export default function CategoriesPage() {
         </div>
       </div>
 
+      {/* Create / Edit Modal */}
       <Modal
         isOpen={modalMode === "create" || modalMode === "edit"}
         onClose={closeModal}
-        title={modalMode === "edit" ? "Edit Category" : "Create Category"}
+        title={
+          modalMode === "edit" ? "Edit Category" : "Create Category"
+        }
         description={
           modalMode === "edit"
             ? "Update the category information."
@@ -263,6 +269,7 @@ export default function CategoriesPage() {
         />
       </Modal>
 
+      {/* View Details Modal */}
       <Modal
         isOpen={modalMode === "view" && Boolean(selectedCategory)}
         onClose={closeModal}
@@ -280,6 +287,7 @@ export default function CategoriesPage() {
         )}
       </Modal>
 
+      {/* Delete Confirmation Modal */}
       <Modal
         isOpen={modalMode === "delete" && Boolean(selectedCategory)}
         onClose={closeModal}

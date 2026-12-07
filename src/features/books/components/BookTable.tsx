@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
+
 import Image from "next/image";
-import { Eye, Pencil, Trash2, BookOpen } from "lucide-react";
+import { Eye, Trash2, BookOpen } from "lucide-react";
 
 import type { Book } from "@/types/book";
 import type { Author } from "@/types/author";
@@ -14,7 +15,6 @@ interface BookTableProps {
   authors: Author[];
   categories: Category[];
   onView: (book: Book) => void;
-  onEdit: (book: Book) => void;
   onDelete: (book: Book) => void;
 }
 
@@ -29,7 +29,6 @@ export function BookTable({
   authors,
   categories,
   onView,
-  onEdit,
   onDelete,
 }: BookTableProps) {
   if (books.length === 0) {
@@ -143,15 +142,6 @@ export function BookTable({
                         aria-label={`View ${book.title}`}
                       >
                         <Eye size={16} />
-                      </Button>
-
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => onEdit(book)}
-                        aria-label={`Edit ${book.title}`}
-                      >
-                        <Pencil size={16} />
                       </Button>
 
                       <Button

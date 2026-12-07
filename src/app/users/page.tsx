@@ -1,5 +1,4 @@
-
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import {
@@ -7,7 +6,8 @@ import {
   UserCheck,
   BookUser,
   UserX,
-  Plus,
+  Trash2,
+  AlertTriangle,
 } from "lucide-react";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
@@ -19,7 +19,6 @@ import Pagination from "@/components/ui/Pagination";
 import {
   UserTable,
   UserFilters,
-  UserForm,
   UserDetails,
 } from "@/features/users";
 
@@ -38,9 +37,7 @@ export default function UsersPage() {
   });
 
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
-  const [modalType, setModalType] = useState<
-    "create" | "edit" | "view" | null
-  >(null);
+  const [modalType, setModalType] = useState<"view" | "delete" | null>(null);
 
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 8;
@@ -80,50 +77,6 @@ export default function UsersPage() {
     setSelectedUser(null);
   };
 
-  const handleCreateUser = (values: {
-    name: string;
-    email: string;
-    role: "ADMIN" | "AUTHOR" | "READER";
-    status: "active" | "inactive" | "suspended";
-  }) => {
-    const newUser: User = {
-      id: `USR-${String(Date.now()).slice(-6)}`,
-      name: values.name,
-      email: values.email,
-      role: values.role,
-      status: values.status,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-
-    setUsers((previous) => [newUser, ...previous]);
-    setCurrentPage(1);
-    closeModal();
-  };
-
-  const handleUpdateUser = (values: {
-    name: string;
-    email: string;
-    role: "ADMIN" | "AUTHOR" | "READER";
-    status: "active" | "inactive" | "suspended";
-  }) => {
-    if (!selectedUser) return;
-
-    setUsers((previous) =>
-      previous.map((user) =>
-        user.id === selectedUser.id
-          ? {
-              ...user,
-              ...values,
-              updatedAt: new Date().toISOString(),
-            }
-          : user,
-      ),
-    );
-
-    closeModal();
-  };
-
   const handleToggleStatus = (user: User) => {
     setUsers((previous) =>
       previous.map((item) =>
@@ -138,23 +91,26 @@ export default function UsersPage() {
     );
   };
 
+  const handleDeleteUser = () => {
+    if (!selectedUser) return;
+
+    setUsers((previous) =>
+      previous.filter((user) => user.id !== selectedUser.id),
+    );
+
+    if (paginatedUsers.length === 1 && currentPage > 1) {
+      setCurrentPage((page) => page - 1);
+    }
+
+    closeModal();
+  };
+
   return (
     <DashboardLayout>
       <div className="w-full space-y-6">
         <PageHeader
           title="Users Management"
-          description="Manage user accounts, roles, and account status."
-          action={
-            <Button
-              leftIcon={<Plus size={18} />}
-              onClick={() => {
-                setSelectedUser(null);
-                setModalType("create");
-              }}
-            >
-              Add User
-            </Button>
-          }
+          description="View user accounts, manage account access, and remove accounts when necessary."
         />
 
         {/* Statistics */}
@@ -240,11 +196,11 @@ export default function UsersPage() {
               setSelectedUser(user);
               setModalType("view");
             }}
-            onEdit={(user) => {
-              setSelectedUser(user);
-              setModalType("edit");
-            }}
             onToggleStatus={handleToggleStatus}
+            onDelete={(user) => {
+              setSelectedUser(user);
+              setModalType("delete");
+            }}
           />
 
           {filteredUsers.length > 0 && (
@@ -257,33 +213,6 @@ export default function UsersPage() {
         </div>
       </div>
 
-      {/* Create User Modal */}
-      <Modal
-        isOpen={modalType === "create"}
-        onClose={closeModal}
-        title="Add New User"
-      >
-        <UserForm
-          onSubmit={handleCreateUser}
-          onCancel={closeModal}
-        />
-      </Modal>
-
-      {/* Edit User Modal */}
-      <Modal
-        isOpen={modalType === "edit"}
-        onClose={closeModal}
-        title="Edit User"
-      >
-        {selectedUser && (
-          <UserForm
-            user={selectedUser}
-            onSubmit={handleUpdateUser}
-            onCancel={closeModal}
-          />
-        )}
-      </Modal>
-
       {/* View User Modal */}
       <Modal
         isOpen={modalType === "view"}
@@ -291,6 +220,52 @@ export default function UsersPage() {
         title="User Details"
       >
         {selectedUser && <UserDetails user={selectedUser} />}
+      </Modal>
+
+      {/* Delete Confirmation Modal */}
+      <Modal
+        isOpen={modalType === "delete"}
+        onClose={closeModal}
+        title="Delete User"
+      >
+        {selectedUser && (
+          <div className="space-y-5">
+            <div className="flex items-start gap-3 rounded-xl bg-[#F8E8E5] p-4">
+              <AlertTriangle
+                size={22}
+                className="mt-0.5 shrink-0 text-[#C66B60]"
+              />
+
+              <div>
+                <p className="font-semibold text-[#5B4632]">
+                  Are you sure you want to delete this user?
+                </p>
+                <p className="mt-1 text-sm text-[#817B6F]">
+                  This action will remove{" "}
+                  <span className="font-semibold text-[#5B4632]">
+                    {selectedUser.name}
+                  </span>{" "}
+                  from the current Users list. Database deletion is not
+                  connected yet.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
+              <Button variant="outline" onClick={closeModal}>
+                Cancel
+              </Button>
+
+              <Button
+                variant="danger"
+                leftIcon={<Trash2 size={16} />}
+                onClick={handleDeleteUser}
+              >
+                Delete User
+              </Button>
+            </div>
+          </div>
+        )}
       </Modal>
     </DashboardLayout>
   );

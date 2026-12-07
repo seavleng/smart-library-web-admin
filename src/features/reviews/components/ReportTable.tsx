@@ -2,7 +2,12 @@
 "use client";
 
 import { useState } from "react";
-import { MoreHorizontal, Eye, Check, X } from "lucide-react";
+import {
+  MoreHorizontal,
+  Eye,
+  Check,
+  X,
+} from "lucide-react";
 
 import Badge from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";

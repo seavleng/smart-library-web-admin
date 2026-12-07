@@ -1,5 +1,4 @@
-
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import {
@@ -7,15 +6,18 @@ import {
   UserCheck,
   Clock,
   BookOpen,
+  Trash2,
+  AlertTriangle,
 } from "lucide-react";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import PageHeader from "@/components/layout/PageHeader";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 
 import {
   AuthorTable,
   AuthorFilters,
-  AuthorForm,
   AuthorDetails,
   AuthorApplicationTable,
   AuthorApplicationFilters,
@@ -34,10 +36,6 @@ import type { AuthorApplicationFilterValues } from "@/features/authors/component
 
 import { mockAuthors } from "@/mocks/data/authors";
 import { mockAuthorApplications } from "@/mocks/data/author-applications";
-
-import Button from "@/components/ui/Button";
-
-import Modal from "@/components/ui/Modal";
 
 type ActiveTab = "authors" | "applications";
 
@@ -58,24 +56,20 @@ export default function AuthorsPage() {
     });
 
   const [selectedAuthor, setSelectedAuthor] = useState<Author | null>(null);
-  const [editingAuthor, setEditingAuthor] = useState<Author | null>(null);
-
   const [selectedApplication, setSelectedApplication] =
     useState<AuthorApplication | null>(null);
 
-  const [authorModalOpen, setAuthorModalOpen] = useState(false);
   const [detailsModalOpen, setDetailsModalOpen] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [applicationModalOpen, setApplicationModalOpen] = useState(false);
 
   const filteredAuthors = useMemo(() => {
     const search = authorFilters.search.toLowerCase().trim();
 
-    return authors.filter((author) => {
-      return (
-        author.name.toLowerCase().includes(search) ||
-        author.email.toLowerCase().includes(search)
-      );
-    });
+    return authors.filter((author) =>
+      author.name.toLowerCase().includes(search) ||
+      author.email.toLowerCase().includes(search),
+    );
   }, [authors, authorFilters]);
 
   const filteredApplications = useMemo(() => {
@@ -102,39 +96,6 @@ export default function AuthorsPage() {
     (author) => author.status === "active",
   ).length;
 
-  const handleSaveAuthor = (values: {
-    name: string;
-    email: string;
-    biography: string;
-    profileImage: string;
-  }) => {
-    if (editingAuthor) {
-      setAuthors((previous) =>
-        previous.map((author) =>
-          author.id === editingAuthor.id
-            ? { ...author, ...values, updatedAt: new Date().toISOString() }
-            : author,
-        ),
-      );
-    } else {
-      const newAuthor: Author = {
-        id: `AUT-${String(authors.length + 1).padStart(3, "0")}`,
-        userId: "",
-        ...values,
-        totalBooks: 0,
-        status: "active",
-        joinedAt: new Date().toISOString(),
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-
-      setAuthors((previous) => [...previous, newAuthor]);
-    }
-
-    setAuthorModalOpen(false);
-    setEditingAuthor(null);
-  };
-
   const handleToggleAuthorStatus = (author: Author) => {
     setAuthors((previous) =>
       previous.map((item) =>
@@ -147,6 +108,17 @@ export default function AuthorsPage() {
           : item,
       ),
     );
+  };
+
+  const handleDeleteAuthor = () => {
+    if (!selectedAuthor) return;
+
+    setAuthors((previous) =>
+      previous.filter((author) => author.id !== selectedAuthor.id),
+    );
+
+    setDeleteModalOpen(false);
+    setSelectedAuthor(null);
   };
 
   const handleApplicationDecision = (
@@ -176,7 +148,7 @@ export default function AuthorsPage() {
 
       if (!alreadyExists) {
         const newAuthor: Author = {
-          id: `AUT-${String(authors.length + 1).padStart(3, "0")}`,
+          id: `AUT-${String(Date.now()).slice(-6)}`,
           userId: application.userId,
           name: application.fullName,
           email: application.email,
@@ -202,21 +174,10 @@ export default function AuthorsPage() {
       <div className="space-y-6">
         <PageHeader
           title="Authors Management"
-          description="Manage authors and review author applications."
-          action={
-            activeTab === "authors" ? (
-              <Button
-                onClick={() => {
-                  setEditingAuthor(null);
-                  setAuthorModalOpen(true);
-                }}
-              >
-                Add Author
-              </Button>
-            ) : undefined
-          }
+          description="View author accounts and review author applications."
         />
 
+        {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-xl border border-[#E8E5D9] bg-white p-5">
             <div className="flex items-center justify-between">
@@ -259,6 +220,7 @@ export default function AuthorsPage() {
           </div>
         </div>
 
+        {/* Tabs */}
         <div className="flex gap-2 border-b border-[#E8E5D9]">
           <button
             type="button"
@@ -293,6 +255,7 @@ export default function AuthorsPage() {
           </button>
         </div>
 
+        {/* Authors and Applications */}
         {activeTab === "authors" ? (
           <div className="space-y-4">
             <AuthorFilters
@@ -306,11 +269,11 @@ export default function AuthorsPage() {
                 setSelectedAuthor(author);
                 setDetailsModalOpen(true);
               }}
-              onEdit={(author) => {
-                setEditingAuthor(author);
-                setAuthorModalOpen(true);
-              }}
               onToggleStatus={handleToggleAuthorStatus}
+              onDelete={(author) => {
+                setSelectedAuthor(author);
+                setDeleteModalOpen(true);
+              }}
             />
           </div>
         ) : (
@@ -330,24 +293,7 @@ export default function AuthorsPage() {
           </div>
         )}
 
-        <Modal
-          isOpen={authorModalOpen}
-          onClose={() => {
-            setAuthorModalOpen(false);
-            setEditingAuthor(null);
-          }}
-          title={editingAuthor ? "Edit Author" : "Add Author"}
-        >
-          <AuthorForm
-            author={editingAuthor ?? undefined}
-            onSubmit={handleSaveAuthor}
-            onCancel={() => {
-              setAuthorModalOpen(false);
-              setEditingAuthor(null);
-            }}
-          />
-        </Modal>
-
+        {/* Author Details Modal */}
         <Modal
           isOpen={detailsModalOpen}
           onClose={() => {
@@ -356,11 +302,65 @@ export default function AuthorsPage() {
           }}
           title="Author Details"
         >
+          {selectedAuthor && <AuthorDetails author={selectedAuthor} />}
+        </Modal>
+
+        {/* Delete Confirmation Modal */}
+        <Modal
+          isOpen={deleteModalOpen}
+          onClose={() => {
+            setDeleteModalOpen(false);
+            setSelectedAuthor(null);
+          }}
+          title="Delete Author"
+        >
           {selectedAuthor && (
-            <AuthorDetails author={selectedAuthor} />
+            <div className="space-y-5">
+              <div className="flex items-start gap-3 rounded-xl bg-[#F8E8E5] p-4">
+                <AlertTriangle
+                  size={22}
+                  className="mt-0.5 shrink-0 text-[#C66B60]"
+                />
+
+                <div>
+                  <p className="font-semibold text-[#5B4632]">
+                    Are you sure you want to delete this author?
+                  </p>
+                  <p className="mt-1 text-sm text-[#817B6F]">
+                    <span className="font-semibold text-[#5B4632]">
+                      {selectedAuthor.name}
+                    </span>{" "}
+                    will be removed from this demo Authors list. The actual
+                    account and related books are not deleted because backend
+                    integration is not connected yet.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setDeleteModalOpen(false);
+                    setSelectedAuthor(null);
+                  }}
+                >
+                  Cancel
+                </Button>
+
+                <Button
+                  variant="danger"
+                  leftIcon={<Trash2 size={16} />}
+                  onClick={handleDeleteAuthor}
+                >
+                  Delete Author
+                </Button>
+              </div>
+            </div>
           )}
         </Modal>
 
+        {/* Author Application Details Modal */}
         <Modal
           isOpen={applicationModalOpen}
           onClose={() => {

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import type { AuthorFilterValues } from "@/features/authors/types";
 import { Search, X } from "lucide-react";
@@ -10,6 +10,7 @@ interface AuthorFiltersProps {
   filters: AuthorFilterValues;
   onFilterChange: (filters: AuthorFilterValues) => void;
 }
+
 
 export function AuthorFilters({
   filters,

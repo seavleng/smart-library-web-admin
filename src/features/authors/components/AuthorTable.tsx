@@ -1,13 +1,12 @@
-
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import {
   MoreHorizontal,
   Eye,
-  Pencil,
   UserCheck,
   UserX,
+  Trash2,
 } from "lucide-react";
 
 import Badge from "@/components/ui/Badge";
@@ -17,15 +16,15 @@ import type { Author } from "@/types";
 interface AuthorTableProps {
   authors: Author[];
   onView?: (author: Author) => void;
-  onEdit?: (author: Author) => void;
   onToggleStatus?: (author: Author) => void;
+  onDelete?: (author: Author) => void;
 }
 
 export function AuthorTable({
   authors,
   onView,
-  onEdit,
   onToggleStatus,
+  onDelete,
 }: AuthorTableProps) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
 
@@ -80,12 +79,9 @@ export function AuthorTable({
 
               <td className="px-5 py-4">
                 <Badge
-                  variant={
-                    author.status === "active" ? "success" : "default"
-                  }
+                  variant={author.status === "active" ? "success" : "danger"}
                 >
-                  {author.status.charAt(0).toUpperCase() +
-                    author.status.slice(1)}
+                  {author.status === "active" ? "Active" : "Suspended"}
                 </Badge>
               </td>
 
@@ -97,7 +93,7 @@ export function AuthorTable({
                 <div className="relative flex justify-end">
                   <button
                     type="button"
-                    aria-label={`Actions for ${author.name}`}
+                    aria-label={'Actions for ' + author.name}
                     aria-expanded={activeMenu === author.id}
                     onClick={() =>
                       setActiveMenu(
@@ -110,7 +106,7 @@ export function AuthorTable({
                   </button>
 
                   {activeMenu === author.id && (
-                    <div className="absolute right-0 top-10 z-20 w-44 rounded-xl border border-[#E8E5D9] bg-white p-1 shadow-lg">
+                    <div className="absolute right-0 top-10 z-20 w-48 rounded-xl border border-[#E8E5D9] bg-white p-1 shadow-lg">
                       <button
                         type="button"
                         onClick={() => {
@@ -126,18 +122,6 @@ export function AuthorTable({
                       <button
                         type="button"
                         onClick={() => {
-                          onEdit?.(author);
-                          setActiveMenu(null);
-                        }}
-                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[#5B4632] hover:bg-[#F8F7F1]"
-                      >
-                        <Pencil size={16} />
-                        Edit Author
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
                           onToggleStatus?.(author);
                           setActiveMenu(null);
                         }}
@@ -146,7 +130,7 @@ export function AuthorTable({
                         {author.status === "active" ? (
                           <>
                             <UserX size={16} />
-                            Deactivate Author
+                            Suspend Author
                           </>
                         ) : (
                           <>
@@ -154,6 +138,20 @@ export function AuthorTable({
                             Activate Author
                           </>
                         )}
+                      </button>
+
+                      <div className="my-1 border-t border-[#E8E5D9]" />
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onDelete?.(author);
+                          setActiveMenu(null);
+                        }}
+                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[#C66B60] hover:bg-[#F8E8E5]"
+                      >
+                        <Trash2 size={16} />
+                        Delete Author
                       </button>
                     </div>
                   )}

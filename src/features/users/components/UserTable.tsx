@@ -1,13 +1,12 @@
-
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import {
   MoreHorizontal,
   Eye,
-  Pencil,
   Ban,
   UserCheck,
+  Trash2,
 } from "lucide-react";
 
 import Badge from "@/components/ui/Badge";
@@ -17,15 +16,15 @@ import type { User } from "@/types";
 interface UserTableProps {
   users: User[];
   onView?: (user: User) => void;
-  onEdit?: (user: User) => void;
   onToggleStatus?: (user: User) => void;
+  onDelete?: (user: User) => void;
 }
 
 export function UserTable({
   users,
   onView,
-  onEdit,
   onToggleStatus,
+  onDelete,
 }: UserTableProps) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
 
@@ -104,7 +103,7 @@ export function UserTable({
               </td>
 
               <td className="px-5 py-4 text-[#817B6F]">
-                {"createdAt" in user && user.createdAt
+                {user.createdAt
                   ? new Date(user.createdAt).toLocaleDateString()
                   : "—"}
               </td>
@@ -126,7 +125,7 @@ export function UserTable({
                   </button>
 
                   {activeMenu === user.id && (
-                    <div className="absolute right-0 top-10 z-20 w-44 rounded-xl border border-[#E8E5D9] bg-white p-1 shadow-lg">
+                    <div className="absolute right-0 top-10 z-20 w-48 rounded-xl border border-[#E8E5D9] bg-white p-1 shadow-lg">
                       <button
                         type="button"
                         onClick={() => {
@@ -137,18 +136,6 @@ export function UserTable({
                       >
                         <Eye size={16} />
                         View Details
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onEdit?.(user);
-                          setActiveMenu(null);
-                        }}
-                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[#5B4632] hover:bg-[#F8F7F1]"
-                      >
-                        <Pencil size={16} />
-                        Edit User
                       </button>
 
                       <button
@@ -170,6 +157,20 @@ export function UserTable({
                             Activate User
                           </>
                         )}
+                      </button>
+
+                      <div className="my-1 border-t border-[#E8E5D9]" />
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onDelete?.(user);
+                          setActiveMenu(null);
+                        }}
+                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[#C66B60] hover:bg-[#F8E8E5]"
+                      >
+                        <Trash2 size={16} />
+                        Delete User
                       </button>
                     </div>
                   )}
