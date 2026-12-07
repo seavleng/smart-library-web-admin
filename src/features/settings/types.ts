@@ -1,16 +1,16 @@
-export interface ProfileSettings {
+﻿export interface ProfileSettingsData {
   name: string;
   email: string;
   avatar?: string;
 }
 
-export interface SystemSettings {
+export interface SystemSettingsData {
   siteName: string;
   defaultLanguage: "en" | "km";
   defaultPageSize: number;
 }
 
-export interface SecuritySettings {
+export interface SecuritySettingsData {
   currentPassword: string;
   newPassword: string;
   confirmPassword: string;
