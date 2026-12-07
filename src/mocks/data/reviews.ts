@@ -1,0 +1,55 @@
+
+import type { Review } from "@/features/reviews/types";
+
+export const mockReviews: Review[] = [
+  {
+    id: "REV-001",
+    userId: "USR-002",
+    bookId: "BOOK-001",
+    rating: 5,
+    comment: "An excellent book with clear explanations and practical examples.",
+    status: "approved",
+    createdAt: "2026-12-01T08:30:00Z",
+    updatedAt: "2026-12-01T08:30:00Z",
+  },
+  {
+    id: "REV-002",
+    userId: "USR-003",
+    bookId: "BOOK-002",
+    rating: 4,
+    comment: "Very useful ideas, but some chapters are a little difficult.",
+    status: "pending",
+    createdAt: "2026-12-02T09:15:00Z",
+    updatedAt: "2026-12-02T09:15:00Z",
+  },
+  {
+    id: "REV-003",
+    userId: "USR-004",
+    bookId: "BOOK-003",
+    rating: 5,
+    comment: "A fascinating introduction to science and the universe.",
+    status: "approved",
+    createdAt: "2026-12-03T10:20:00Z",
+    updatedAt: "2026-12-03T10:20:00Z",
+  },
+  {
+    id: "REV-004",
+    userId: "USR-006",
+    bookId: "BOOK-001",
+    rating: 1,
+    comment: "This review contains inappropriate language and spam.",
+    status: "pending",
+    createdAt: "2026-12-04T11:45:00Z",
+    updatedAt: "2026-12-04T11:45:00Z",
+  },
+  {
+    id: "REV-005",
+    userId: "USR-007",
+    bookId: "BOOK-004",
+    rating: 3,
+    comment: "Good content, but I expected more detailed examples.",
+    status: "rejected",
+    createdAt: "2026-12-05T14:10:00Z",
+    updatedAt: "2026-12-05T14:10:00Z",
+  },
+];

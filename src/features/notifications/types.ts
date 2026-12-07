@@ -1,9 +1,21 @@
+export type NotificationType =
+  | "GENERAL"
+  | "BOOK_UPDATE"
+  | "AUTHOR_UPDATE"
+  | "SYSTEM";
+
+export type NotificationStatus = "DRAFT" | "PUBLISHED";
+
+export type NotificationTarget = "ALL" | "READER" | "AUTHOR";
+
 export interface Notification {
   id: string;
   title: string;
   message: string;
-  type: "info" | "success" | "warning" | "error";
-  status: "sent" | "scheduled" | "draft";
+  type: NotificationType;
+  target: NotificationTarget;
+  status: NotificationStatus;
+  publishedAt?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -11,11 +23,14 @@ export interface Notification {
 export interface NotificationFormValues {
   title: string;
   message: string;
-  type: "info" | "success" | "warning" | "error";
+  type: NotificationType;
+  target: NotificationTarget;
+  status: NotificationStatus;
 }
 
 export interface NotificationFilterValues {
   search: string;
-  type: string;
-  status: string;
+  type: NotificationType | "";
+  target: NotificationTarget | "";
+  status: NotificationStatus | "";
 }

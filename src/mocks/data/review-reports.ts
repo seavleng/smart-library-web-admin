@@ -1,0 +1,51 @@
+
+import type { ReviewReport } from "@/features/reviews/types";
+
+export const mockReviewReports: ReviewReport[] = [
+  {
+    id: "RPT-001",
+    reviewId: "REV-004",
+    reporterId: "USR-002",
+    reason: "Inappropriate Content",
+    description: "This review contains offensive language.",
+    status: "pending",
+    createdAt: "2026-12-05T08:30:00Z",
+    updatedAt: "2026-12-05T08:30:00Z",
+  },
+  {
+    id: "RPT-002",
+    reviewId: "REV-002",
+    reporterId: "USR-004",
+    reason: "Spam",
+    description: "This review appears to be repetitive promotional content.",
+    status: "pending",
+    createdAt: "2026-12-05T09:15:00Z",
+    updatedAt: "2026-12-05T09:15:00Z",
+  },
+  {
+    id: "RPT-003",
+    reviewId: "REV-003",
+    reporterId: "USR-006",
+    reason: "Harassment",
+    description: "The comment appears to target another reader.",
+    status: "resolved",
+    adminNote: "The reported content was reviewed and action was taken.",
+    reviewedBy: "Admin",
+    reviewedAt: "2026-12-06T07:00:00Z",
+    createdAt: "2026-12-04T10:20:00Z",
+    updatedAt: "2026-12-06T07:00:00Z",
+  },
+  {
+    id: "RPT-004",
+    reviewId: "REV-005",
+    reporterId: "USR-003",
+    reason: "False Information",
+    description: "The review contains information that may be misleading.",
+    status: "rejected",
+    adminNote: "The report did not provide sufficient evidence.",
+    reviewedBy: "Admin",
+    reviewedAt: "2026-12-06T08:00:00Z",
+    createdAt: "2026-12-04T13:40:00Z",
+    updatedAt: "2026-12-06T08:00:00Z",
+  },
+];
