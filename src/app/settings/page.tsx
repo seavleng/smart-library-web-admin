@@ -2,7 +2,7 @@
 import PageHeader from "@/components/layout/PageHeader";
 import {
   ProfileSettings,
-  SystemSettings,
+
   SecuritySettings,
 } from "@/features/settings";
 
@@ -16,7 +16,7 @@ export default function SettingsPage() {
         />
 
         <ProfileSettings />
-        <SystemSettings />
+       
         <SecuritySettings />
       </div>
     </DashboardLayout>

@@ -111,8 +111,8 @@ export default function Sidebar({
                     : "text-[#5B4632] hover:bg-[#F1F0E8]"
                 }`}
               >
-                <Icon size={20} strokeWidth={1.8} />
-                <span>{item.label}</span>
+                <Icon size={20} strokeWidth={1.8} className={isActive ? "!text-white" : "text-[#5B4632]"} />
+                <span className={isActive ? "!text-white" : "text-[#5B4632]"}>{item.label}</span>
               </Link>
             );
           })}
@@ -130,3 +130,6 @@ export default function Sidebar({
     </>
   );
 }
+
+
+
