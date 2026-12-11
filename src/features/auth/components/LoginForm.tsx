@@ -1,24 +1,48 @@
 ﻿"use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { BookOpen, Mail, Lock, Eye, EyeOff } from "lucide-react";
 
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 
+const DEMO_EMAIL = "admin@smartlibrary.com";
+const DEMO_PASSWORD = "Admin@123";
+
 export function LoginForm() {
+  const router = useRouter();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    setMessage(
-      "Authentication API is not connected yet. Please connect the backend before signing in."
-    );
+    if (
+      email.trim().toLowerCase() !== DEMO_EMAIL ||
+      password !== DEMO_PASSWORD
+    ) {
+      setIsError(true);
+      setMessage("Invalid email or password. Please try again.");
+      return;
+    }
+
+    const storage = rememberMe ? localStorage : sessionStorage;
+
+    if (rememberMe) {
+      sessionStorage.removeItem("smart-library-demo-auth");
+    } else {
+      localStorage.removeItem("smart-library-demo-auth");
+    }
+
+    storage.setItem("smart-library-demo-auth", "true");
+
+    router.replace("/dashboard");
   };
 
   return (
@@ -27,20 +51,12 @@ export function LoginForm() {
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#9FAE77] text-white">
           <BookOpen size={28} />
         </div>
-
-        <h1 className="text-2xl font-bold text-[#5B4632]">
-          Smart Library
-        </h1>
-
-        <p className="mt-2 text-sm text-[#817B6F]">
-          Admin Dashboard
-        </p>
+        <h1 className="text-2xl font-bold text-[#5B4632]">Smart Library</h1>
+        <p className="mt-2 text-sm text-[#817B6F]">Admin Dashboard</p>
       </div>
 
       <div className="mb-6">
-        <h2 className="text-xl font-semibold text-[#3D382F]">
-          Welcome back
-        </h2>
+        <h2 className="text-xl font-semibold text-[#3D382F]">Welcome back</h2>
         <p className="mt-1 text-sm text-[#817B6F]">
           Sign in to manage your library system.
         </p>
@@ -94,11 +110,12 @@ export function LoginForm() {
 
           <button
             type="button"
-            onClick={() =>
+            onClick={() => {
+              setIsError(false);
               setMessage(
                 "Password reset will be available after backend integration."
-              )
-            }
+              );
+            }}
             className="text-sm font-medium text-[#7D8D5B] hover:underline"
           >
             Forgot password?
@@ -108,7 +125,11 @@ export function LoginForm() {
         {message && (
           <div
             role="status"
-            className="rounded-lg border border-[#D6D2B0] bg-[#F8F7F1] p-3 text-sm text-[#5B4632]"
+            className={`rounded-lg border p-3 text-sm ${
+              isError
+                ? "border-[#C66B60] bg-red-50 text-[#C66B60]"
+                : "border-[#D6D2B0] bg-[#F8F7F1] text-[#5B4632]"
+            }`}
           >
             {message}
           </div>
